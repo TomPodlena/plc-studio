@@ -886,6 +886,21 @@ pokyn k jazyku výstupu. Úkol pro app (apps/web):
   (TC6 jen 1.01 — https://engineer.plcnext.help/2023.6_en/ImportExport_Types_FromPLCopenXML.htm).
   Neověřeno: tvar intervalu úlohy, jména zdroje, délka identifikátorů, TON, osa (PLCopen MC nedoloženo).
 
+## Výstup Valeo LAD (`valeo_lad.ts`, `valeo_rll.ts`, `docs/valeo-lad.md`)
+
+- Ladder (RLL) jako celý Controller L5X pro Studio 5000 v34 / CompactLogix 5069 podle standardu zákazníka
+  Valeo PRCNVN01001 D (specifikace `VALEO_LAD_SPEC.md` mimo repo). Renderer nad `buildIR`: programy
+  `General_Machine` + `<prefix>_<stanice>`, MainRoutine s `JSR`, UDT Station / Movement / variables / HMI,
+  grafcety jako DINT bity (PowerOn, Operation modes, stanice; nad 30 kroků podgrafcety s handshake),
+  R70 jedna OTE na výstup, R80 poruchy Major / Minor / Event, alias I/O podle MSI ze sestavy `hwLayout`.
+  Komentáře anglicky (bez `tr`). Co IR neumí (OK / NOK, 5/3, Init / Setting, periferie, reference, osy) =
+  příčky `NOP();` s komentářem „TODO: …“, nikdy tiché vynechání. NÁVRH / NEURČENO = `ValeoLadOptions`.
+- **Není v `genFor` / `docFiles`** (golden beze změny), UI zatím ne; CLI `node scripts/valeo_lad.mjs`.
+- `valeo_rll.ts`: parser příček, `lintRll` (zákazy kap. 7 — generátor ho nesmí porušit) a `RllMachine`
+  (minimální interpret jen instrukcí generátoru). Test `valeo_lad.test.ts` pouští příčky proti modelu stroje
+  simulátoru a porovnává průchod kroků a výstupy se `simulate()` — při změně generátoru nebo sim držet shodu.
+  **Neověřeno importem ve Studiu 5000.**
+
 ## Roadmapa (pořadí)
 
 Hotovo: PLCopen XML (TC6), import stávajících zařízení (reverse + AI, delta protokol), kusovník,
